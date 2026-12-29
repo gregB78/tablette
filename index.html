@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1030">
+<title>Tablette</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #1b1030; color: #fff; font-family: system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 24px; }
+  h1 { margin: 0; font-size: 40px; }
+  nav { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+  a { width: 240px; min-height: 170px; padding: 24px; border-radius: 24px; color: #fff; text-decoration: none;
+      font-size: 26px; font-weight: 700; display: flex; flex-direction: column; justify-content: flex-end; }
+  a small { font-size: 16px; font-weight: 400; margin-top: 6px; }
+  .dessin { background: #7a3cff; }
+  .kart { background: #c81e78; }
+  .test { background: #35285a; }
+</style>
+</head>
+<body>
+<h1>On joue à quoi ?</h1>
+<nav>
+  <a class="dessin" href="dessin/">Dessin<small>Bientôt</small></a>
+  <a class="kart" href="kart/">Course<small>Grand Prix de minuit</small></a>
+  <a class="test" href="test/">Test tactile<small>Doigts et stylet</small></a>
+</nav>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

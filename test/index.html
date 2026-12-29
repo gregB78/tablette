@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test tactile</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1030; color: #fff; font-family: system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #infos { position: fixed; top: 20px; left: 24px; font-size: 22px; line-height: 1.5; pointer-events: none; }
+  a { position: fixed; top: 20px; right: 24px; color: #fff; font-size: 20px; padding: 12px 20px; background: #35285a; border-radius: 14px; text-decoration: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="infos">
+  <div>Doigts en ce moment : <b id="nb">0</b></div>
+  <div>Maximum atteint : <b id="max">0</b></div>
+  <div>Stylet : <b id="stylet">pas encore détecté</b></div>
+</div>
+<a href="../">Retour</a>
+<script>
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  const $ = (id) => document.getElementById(id);
+  const actifs = new Map();
+  let max = 0, pMin = Infinity, pMax = 0;
+
+  function taille() {
+    const d = devicePixelRatio || 1;
+    c.width = innerWidth * d; c.height = innerHeight * d;
+    x.setTransform(d, 0, 0, d, 0, 0);
+    dessine();
+  }
+  function dessine() {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const [id, p] of actifs) {
+      x.beginPath();
+      x.arc(p.x, p.y, p.stylet ? 10 + p.pression * 70 : 55, 0, 7);
+      x.fillStyle = `hsl(${(id * 67) % 360} 90% 62%)`;
+      x.fill();
+    }
+    const doigts = [...actifs.values()].filter((p) => !p.stylet).length;
+    max = Math.max(max, doigts);
+    $('nb').textContent = doigts;
+    $('max').textContent = max;
+  }
+  function pose(e) {
+    if (e.type === 'pointermove' && !actifs.has(e.pointerId)) return;
+    const stylet = e.pointerType === 'pen';
+    actifs.set(e.pointerId, { x: e.clientX, y: e.clientY, pression: e.pressure, stylet });
+    if (stylet && e.pressure > 0) {
+      pMin = Math.min(pMin, e.pressure); pMax = Math.max(pMax, e.pressure);
+      $('stylet').textContent = pMax - pMin > 0.05
+        ? `pression variable (${pMin.toFixed(2)} à ${pMax.toFixed(2)})`
+        : `détecté, pression fixe pour l'instant (${e.pressure.toFixed(2)})`;
+    }
+    dessine();
+  }
+  function leve(e) { actifs.delete(e.pointerId); dessine(); }
+
+  c.addEventListener('pointerdown', pose);
+  c.addEventListener('pointermove', pose);
+  c.addEventListener('pointerup', leve);
+  c.addEventListener('pointercancel', leve);
+  c.addEventListener('contextmenu', (e) => e.preventDefault());
+  addEventListener('resize', taille);
+  taille();
+</script>
+</body>
+</html>
