@@ -17,6 +17,7 @@
 <div id="infos">
   <div>Doigts en ce moment : <b id="nb">0</b></div>
   <div>Maximum atteint : <b id="max">0</b></div>
+  <div>Appuis coupés par la tablette : <b id="cut">0</b></div>
   <div>Stylet : <b id="stylet">pas encore détecté</b></div>
 </div>
 <a href="../">Retour</a>
@@ -62,7 +63,9 @@
   c.addEventListener('pointerdown', pose);
   c.addEventListener('pointermove', pose);
   c.addEventListener('pointerup', leve);
-  c.addEventListener('pointercancel', leve);
+  let coupes = 0;
+  c.addEventListener('pointercancel', (e) => { $('cut').textContent = ++coupes; leve(e); });
+  c.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   c.addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('resize', taille);
   taille();
