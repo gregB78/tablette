@@ -1,6 +1,6 @@
 // Réseau d'abord, copie locale si pas de réseau : toujours la dernière version, et jouable hors ligne.
-const CACHE = 'tablette-v2';
-const PAGES = ['./', 'dessin/', 'kart/', 'kart/rendu3d.js', 'kart/three-0.187.0.min.js', 'test/', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'tablette-v3';
+const PAGES = ['./', 'dessin/', 'kart/', 'kart/rendu3d.js?v=3', 'kart/three-0.187.0.min.js', 'test/', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGES)).then(() => self.skipWaiting()));

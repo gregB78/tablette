@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Grand Prix de minuit</title>
-<meta name="claude:search" content="Jeu de course de karts en 3D (three.js) pour deux joueuses côte à côte sur la même tablette, en écran partagé ou vu de dessus. Douze effets d'image s'allument et s'éteignent pendant la course : bruit procédural, cartes normales, rugosité, occlusion ambiante, ciel HDRI, ombres douces, réflexion plane, diffusion souterraine, particules, lumière volumétrique, flou de mouvement, grade de couleur. Sept pilotes, trois circuits de nuit, bonus et petits monstres, néon rose et cyan. Autres noms : jeu de kart à deux, course de voitures, party game familial.">
+<meta name="claude:search" content="Jeu de course de karts en 3D (three.js) pour deux joueuses côte à côte sur la même tablette, en écran partagé ou vu de dessus. Douze effets d'image s'allument et s'éteignent pendant la course : bruit procédural, cartes normales, rugosité, occlusion ambiante, ciel HDRI, ombres douces, réflexion plane, diffusion souterraine, particules, lumière volumétrique, flou de mouvement, grade de couleur. Sept pilotes, trois circuits de nuit en version longue ou courte, bonus et petits monstres, néon rose et cyan. Autres noms : jeu de kart à deux, course de voitures, party game familial.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@600;800&display=swap">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -34,7 +34,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .seg button{flex:1;min-height:44px;border-radius:12px;background:none;padding:4px 6px;line-height:1.1}
 .p .seg{background:#120a2cb0}.seg [aria-pressed=true]{background:#fff;color:var(--ink)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
-.opts>:first-child,.opts>:last-child{grid-column:1/-1}
+.opts>:first-child{grid-column:1/-1}
 .lab{font-size:14px;margin:0 0 4px;text-align:left}
 .go{background:var(--sun);color:var(--ink);font-size:26px;border-radius:20px;min-height:62px;padding:6px 30px;box-shadow:0 6px 0 #c9562b,0 0 0 4px var(--ink)}
 .go:active{background:#fff}
@@ -44,7 +44,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <main id="menu">
   <section class="p" style="--c:var(--p1)"><h2>Joueuse à gauche</h2><div class="chars" id="c0"></div><div id="m0"></div><div id="a0"></div></section>
   <section class="mid"><h1>Grand Prix de minuit</h1><div class="show"><div id="prevBox"><canvas id="prev" aria-label="Aperçu du circuit"></canvas></div><button class="go" id="go">Départ !</button></div>
-    <div class="opts"><div id="oTrack"></div><div id="oLaps"></div><div id="oSpeed"></div><div id="oBots"></div><div id="oSound"></div><div id="oView"></div></div>
+    <div class="opts"><div id="oTrack"></div><div id="oSize"></div><div id="oLaps"></div><div id="oSpeed"></div><div id="oBots"></div><div id="oSound"></div><div id="oView"></div></div>
     <p class="tip">Le kart avance tout seul. Tourne, attrape les monstres et lance tes bonus !</p></section>
   <section class="p" style="--c:var(--p2)"><h2>Joueuse à droite</h2><div class="chars" id="c1"></div><div id="m1"></div><div id="a1"></div></section>
 </main>
@@ -95,14 +95,14 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   <button id="pause" aria-label="Pause"><svg viewBox="0 0 20 20"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button>
   <button id="fxOpen" aria-expanded="false" aria-controls="fxBar">Effets</button>
   <div id="fxBar" hidden role="group" aria-label="Effets d'image"></div>
-  <button id="slow" hidden>Ça saccade ? Passer en effets légers</button>
+  <button id="slow" hidden>Ça saccade ? Garder les effets conseillés</button>
   <div id="count" class="big" aria-live="polite"></div>
   <div class="sheet" id="pSheet" hidden><div><h2>Pause</h2><div class="row"><button class="go" id="resume">Reprendre</button><button class="alt" id="quit">Menu</button></div></div></div>
   <div class="sheet" id="rSheet" hidden><div><h2 id="rTitle"></h2><ol id="rank"></ol><p class="tip" id="score"></p><div class="row"><button class="go" id="again">Revanche !</button><button class="alt" id="toMenu">Menu</button></div></div></div>
 </div>
 
 <script src="three-0.187.0.min.js"></script>
-<script src="rendu3d.js"></script>
+<script src="rendu3d.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2,INK='#120a2c';
@@ -119,14 +119,22 @@ const TRACKS=[
   p:[[200,130],[520,130],[700,265],[880,265],[1060,130],[1390,130],[1490,300],[1390,500],[1200,570],[1130,720],[1080,870],[930,890],[850,740],[790,570],[610,510],[400,570],[180,500],[110,300]]},
  {n:'Cristal',kind:2,g:['#1f3fa8','#3a2fb0','#1c2f86'],n1:'#2fe0ff',n2:'#b98cff',lake:'#4fc8ff',road:'#28305f',deco:['crystal','crystal','cloud','shards'],pond:[[430,315,130,75],[850,660,85,85]],
   p:[[500,120],[820,120],[1130,115],[1410,160],[1490,310],[1350,440],[1130,390],[970,460],[1050,610],[1110,770],[1000,890],[790,890],[640,790],[620,630],[480,520],[290,560],[130,450],[110,260],[240,140]]}];
+/* Grands circuits : mêmes ambiances, environ 3,5 fois plus longs, centrés comme les courts */
+const BIG=[
+ {p:[[-900,-250],[-300,-500],[400,-420],[900,-130],[1450,-350],[2100,-500],[2550,-150],[2400,330],[1850,400],[1300,430],[1250,800],[1650,1000],[2200,930],[2520,1250],[2050,1550],[1300,1500],[850,1150],[550,650],[150,300],[-350,200],[-550,600],[-100,950],[-50,1400],[-550,1530],[-930,1100],[-1000,350]],pond:[[500,1650,260,187],[950,-650,260,187],[2700,700,248,179],[2000,-50,238,171],[-1100,1650,230,166],[850,300,228,164],[-1100,-650,225,162]]},
+ {p:[[-800,-450],[100,-500],[500,-200],[950,-50],[1400,-400],[2300,-500],[2600,-50],[2200,350],[1600,300],[1250,600],[1600,1000],[2300,900],[2600,1300],[2150,1600],[1100,1550],[700,1200],[750,650],[400,300],[-100,150],[-400,450],[-50,850],[100,1350],[-400,1600],[-900,1300],[-950,550],[-1000,-50]],pond:[[800,-650,260,187],[-450,1100,258,186],[2700,600,251,181],[450,1650,239,172],[2100,-100,217,156],[-500,-100,207,149],[350,750,199,143]]},
+ {p:[[-700,-400],[0,-550],[500,-250],[300,200],[650,550],[1150,300],[1100,-200],[1600,-500],[2300,-400],[2600,100],[2250,500],[1750,450],[1500,850],[1950,1100],[2450,1100],[2500,1530],[1800,1600],[1050,1450],[500,1600],[50,1250],[100,750],[-300,500],[-560,850],[-480,1330],[-820,1520],[-1030,950],[-950,150]],pond:[[-200,0,260,187],[600,1050,260,187],[850,-650,260,187],[2050,0,258,186],[-1100,-650,247,178],[2700,-650,238,171],[2700,750,226,163]]}].map((b,i)=>({...TRACKS[i],...b,big:1,W:4000,H:2500}));
 const AID=.17,HALF=78,EDGE=42;
-for(const t of TRACKS){
+for(const t of[...TRACKS,...BIG]){
+  t.W??=1600;t.H??=1000;
   const P=t.p,n=P.length,raw=[];
   for(let i=0;i<n;i++){const a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n],d=P[(i+2)%n];
     for(let k=0;k<40;k++){const u=k/40,q=j=>.5*(2*b[j]+(c[j]-a[j])*u+(2*a[j]-5*b[j]+4*c[j]-d[j])*u*u+(3*b[j]-a[j]-3*c[j]+d[j])*u*u*u);raw.push([q(0),q(1)])}}
   let L=0;const D=[0];for(let i=1;i<=raw.length;i++){const a=raw[i-1],b=raw[i%raw.length];L+=Math.hypot(b[0]-a[0],b[1]-a[1]);D.push(L)}
   const N=Math.round(L/8);t.N=N;t.s=[];let j=0;
   for(let i=0;i<N;i++){const d=i/N*L;while(D[j+1]<d)j++;const f=(d-D[j])/(D[j+1]-D[j]),a=raw[j],b=raw[(j+1)%raw.length];t.s.push({x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f})}
+  if(t.big){ // départ au milieu de la plus belle ligne droite
+    const an=i=>{const a=t.s[(i+N)%N],b=t.s[(i+3)%N];return Math.atan2(b.y-a.y,b.x-a.x)};let m=1e9,k=0;for(let i=0;i<N;i+=4){let c=0;for(let j=-30;j<48;j+=3)c+=Math.abs(wrap(an((i+j+3+N)%N)-an((i+j+N)%N)));if(c<m){m=c;k=i}}t.s=[...t.s.slice(k),...t.s.slice(0,k)]}
   t.s.forEach((p,i)=>{const a=t.s[(i+N-2)%N],b=t.s[(i+2)%N];p.a=Math.atan2(b.y-a.y,b.x-a.x)});
   t.at=(i,lat=0)=>{const p=t.s[((Math.round(i)%N)+N)%N];return{x:p.x-Math.sin(p.a)*lat,y:p.y+Math.cos(p.a)*lat,a:p.a}};
   t.path=new Path2D();t.s.forEach((p,i)=>i?t.path.lineTo(p.x,p.y):t.path.moveTo(p.x,p.y));t.path.closePath();
@@ -272,8 +280,8 @@ const NAMES={turbo:'Comète',ballon:'Flèche magique',flaque:'Flaque de slime',b
 
 /* ---------- Simulation ---------- */
 function world(ti,karts,laps,vmax){
-  const t=TRACKS[ti],w={t,ti,laps,vmax,mon:[0,1,2,3].map(j=>({i:t.N*(.29+j*.235),lat:j%2?30:-30,off:0,ph:j*2,c:['#52e07a','#ff9b3d','#b98cff','#ff6a7f'][j]})),k:[],box:[],goo:[],ball:[],fx:[],time:0,on:false,done:0,ev:()=>{}};
-  for(const f of[.17,.42,.66,.87])for(const l of[-46,0,46])w.box.push({...t.at(f*t.N,l),off:0});
+  const t=(S.size&&is3D()?BIG:TRACKS)[ti],w={t,ti,laps,vmax,mon:(t.big?[0,1,2,3,4,5,6,7,8,9,10,11]:[0,1,2,3]).map(j=>({i:t.big?t.N*(j+.6)/12.3:t.N*(.29+j*.235),lat:j%2?30:-30,off:0,ph:j*2,c:['#52e07a','#ff9b3d','#b98cff','#ff6a7f'][j%4]})),k:[],box:[],goo:[],ball:[],fx:[],time:0,on:false,done:0,ev:()=>{}};
+  for(const f of t.big?Array.from({length:14},(_,i)=>(i+.45)/14):[.17,.42,.66,.87])for(const l of[-46,0,46])w.box.push({...t.at(f*t.N,l),off:0});
   karts.forEach((d,n)=>{const i=t.N-9-Math.floor(n/2)*10,q=t.at(i,n%2?36:-36);
     w.k.push({...d,n,x:q.x,y:q.y,a:q.a,vx:0,vy:0,v:0,i,p:i-t.N,lat:0,st:0,boost:0,spin:0,bub:0,item:null,hunt:0,use:0,lane:(n%2?1:-1)*22,wrong:0,fin:0,rank:n+1})});
   return w}
@@ -348,7 +356,7 @@ const SND={hunt:()=>{tone(520,.1,'triangle',1040,0,.14);tone(1300,.16,'triangle'
 
 /* ---------- Réglages ---------- */
 let R=null;
-let S={ch:[0,5],mode:[0,0],help:[1,1],track:0,laps:3,speed:1,bots:1,sound:1,wins:[0,0],view:0,fx:{}};
+let S={ch:[0,5],mode:[0,0],help:[1,1],track:0,laps:3,speed:1,bots:1,sound:1,wins:[0,0],view:0,size:1,fx:{}};
 /* view : 0 = derrière le kart (écran partagé), 1 = vu de dessus en 3D, 2 = dessin 2D d'origine */
 const okS=o=>o&&Array.isArray(o.ch)&&Array.isArray(o.wins)&&TRACKS[o.track];
 try{const o=JSON.parse(localStorage.getItem('gp-minuit'));if(okS(o))S={...S,...o}}catch{}
@@ -376,9 +384,11 @@ seg('oSound','Sons',[[1,'Oui'],[0,'Non']],()=>S.sound,v=>S.sound=v);
 /* ---------- Moteur 3D et ses douze interrupteurs ---------- */
 const gl=document.createElement('canvas');gl.id='gl';let G=null;
 try{G=Rendu3D(gl);G.calm(calm);if(calm){S.fx.blur??=false}}catch(e){console.warn('3D indisponible',e)}
-const FXL=window.FX||[],is3D=()=>G&&S.view<2,fxOn=k=>S.fx[k]!==false,LIGHT=['ao','refl','vol','blur'];
-seg('oView','Image',G?[[0,'3D, chacune son écran'],[1,'3D vue de dessus'],[2,'Dessin 2D']]:[[2,'Dessin 2D']],()=>G?S.view:2,v=>{S.view=v;demo()});
-$('fxBar').innerHTML=FXL.map(([k,n,d],i)=>`<button id="fx-${k}" data-k="${k}" title="${d}">${n}</button>`).join('')+'<div class="cmd"><button id="fxAll">Tout allumer</button><button id="fxLight">Léger</button><button id="fxNone">Tout éteindre</button><button id="fxView">Changer de vue</button><span id="fxTip"></span><span id="fps"></span></div>';
+const FXL=window.FX||[],is3D=()=>G&&S.view<2,fxOn=k=>S.fx[k]!==false,LIGHT=['ao','refl','vol','blur']; // les quatre plus lourds : éteints par défaut
+if(S.fxv!==3){S.fxv=3;S.fx=Object.fromEntries(FXL.map(([k])=>[k,!LIGHT.includes(k)]));S.view=S.view===2?2:0}
+if(G)seg('oSize','Longueur du circuit',[[1,'Grand'],[0,'Court']],()=>S.size,v=>{S.size=v;demo()});
+seg('oView','Vue',G?[[0,'Pilote'],[1,'Dessus'],[2,'2D']]:[[2,'2D']],()=>G?S.view:2,v=>{S.view=v;demo()});
+$('fxBar').innerHTML=FXL.map(([k,n,d],i)=>`<button id="fx-${k}" data-k="${k}" title="${d}">${n}</button>`).join('')+'<div class="cmd"><button id="fxAll">Tout allumer</button><button id="fxLight">Conseillé</button><button id="fxNone">Tout éteindre</button><button id="fxView">Changer de vue</button><span id="fxTip"></span><span id="fps"></span></div>';
 function applyFx(){const o={};for(const[k]of FXL){o[k]=fxOn(k);$('fx-'+k).setAttribute('aria-pressed',o[k])}G?.set(o);save()}
 const setAll=f=>{for(const[k]of FXL)S.fx[k]=f(k);applyFx()};
 const toggle=k=>{S.fx[k]=!fxOn(k);applyFx();const f=FXL.find(q=>q[0]===k);$('fxTip').textContent=`${f[2]} : ${S.fx[k]?'allumé':'éteint'}`};
@@ -436,7 +446,7 @@ function start(){
   const rest=CHARS.filter((_,i)=>!S.ch.includes(i)).sort(()=>Math.random()-.5),ks=[0,1].map(n=>({ch:CHARS[S.ch[n]],col:PCOL[n],help:S.help[n],input:()=>pads[n].input()}));
   if(S.bots)for(const i of[0,1])ks.push({ch:rest[i],col:PCOL[i+2],bot:1,pace:.86+i*.05});
   R=world(S.track,ks,S.laps,[215,275,340][S.speed]);R.lead=0;
-  R.ev=(e,k)=>{SND[e]?.();if(is3D())G.burst(e,k);if(e==='fin'&&!k.bot&&!endAt)endAt=R.time+20};
+  R.ev=(e,k)=>{SND[e]?.();if(is3D())G.burst(e,k);if(e==='fin'&&!k.bot&&!endAt)endAt=R.time+(R.t.big?35:20)};
   cd=3.6;R.cn=null;slowT=0;$('slow').hidden=true;if(G)G.world(R);applyFx();fit()}
 function finish(){
   const o=[...R.k].sort((a,b)=>a.rank-b.rank),h=o.filter(k=>!k.bot),win=h[0].n;S.wins[win]++;save();
@@ -461,15 +471,15 @@ function frame(now){
     if(endAt&&(R.time>endAt||R.k.every(k=>k.bot||k.fin))){if(R.time<endAt-1.5&&endAt>R.time+1.6)endAt=R.time+1.5;else if(R.time>=endAt)finish()}
     if(!R)return}
   const c=$('fx').getContext('2d'),v=view;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);
-  if(is3D()){const W=$('game').clientWidth,H=$('game').clientHeight,stack=W/H<1.15;G.adapt(raw);G.render(paused?0:dt,S.view?'top':'chase',stack);if(!S.view)overlay(c,W,H,stack);
+  if(is3D()){const W=$('game').clientWidth,H=$('game').clientHeight,stack=W/H<1.15;G.adapt(raw);G.render(paused?0:dt,S.view?'top':'chase',stack);if(!S.view||R.t.big)overlay(c,W,H,stack);
     if((fpsT-=raw)<0){fpsT=.5;$('fps').textContent=`${Math.round(G.fps)} images/s · finesse ${Math.round(G.scale*100)} %`;if(!paused&&R.on){slowT+=G.slow()?.5:-.5;slowT=Math.max(0,slowT);if(slowT>3&&LIGHT.some(fxOn)&&slowT<1e6)$('slow').hidden=false}}return}
 c.setTransform(v.s*v.d,0,0,v.s*v.d,v.x*v.d,v.y*v.d);drawWorld(c,R,now)}
 let fpsT=0;
 /* Séparation des deux écrans et petite carte au milieu */
 function overlay(c,W,H,stack){const d=view.d;c.setTransform(d,0,0,d,0,0);c.fillStyle=INK;if(stack)c.fillRect(0,H/2-3,W,6);else c.fillRect(W/2-3,0,6,H);
-  const w=Math.min(210,W*.2),h=w*.625,x=W/2-w/2,y=stack?H/2-h/2:H-h-14;c.beginPath();c.roundRect(x-10,y-8,w+20,h+16,18);c.fillStyle='#120a2ce6';c.fill();c.lineWidth=2;c.strokeStyle='#ffffff50';c.stroke();
-  c.save();c.translate(x,y);c.scale(w/1600,w/1600);c.lineJoin='round';c.lineWidth=120;c.strokeStyle='#ffffff30';c.stroke(R.t.path);c.lineWidth=46;c.strokeStyle='#ffffffc0';c.stroke(R.t.path);
-  for(const m of R.mon)if(!m.off)disc(c,m.x,m.y,38,m.c);for(const k of[...R.k].reverse()){disc(c,k.x,k.y,k.bot?58:84,k.bot?INK:'#fff');disc(c,k.x,k.y,k.bot?44:66,k.col)}c.restore()}
+  const w=Math.min(R.t.big?250:210,W*.22),h=w*.625,x=W/2-w/2,y=stack?H/2-h/2:H-h-14;c.beginPath();c.roundRect(x-10,y-8,w+20,h+16,18);c.fillStyle='#120a2ce6';c.fill();c.lineWidth=2;c.strokeStyle='#ffffff50';c.stroke();
+  const t=R.t,q=t.W/1600;c.save();c.translate(x,y);c.scale(w/t.W,w/t.W);c.translate(t.W/2-800,t.H/2-500);c.lineJoin='round';c.lineWidth=110*q*(t.big?.8:1);c.strokeStyle='#ffffff30';c.stroke(R.t.path);c.lineWidth=46*q*(t.big?.7:1);c.strokeStyle='#ffffffc0';c.stroke(R.t.path);
+  for(const m of R.mon)if(!m.off)disc(c,m.x,m.y,38*q*(t.big?.7:1),m.c);for(const k of[...R.k].reverse()){disc(c,k.x,k.y,(k.bot?58:84)*q,k.bot?INK:'#fff');disc(c,k.x,k.y,(k.bot?44:66)*q,k.col)}c.restore()}
 applyFx();demo();requestAnimationFrame(frame);
 }
 </script></body></html>
