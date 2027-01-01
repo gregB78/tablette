@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Terminal de la Brigade</title>
+<meta name="claude:search" content="Casse-tête pour tablette, étape d'une chasse aux énigmes d'anniversaire. On tape un code à quatre chiffres, puis on remet en ordre une image découpée en douze carreaux, en échangeant deux carreaux à la fois. Puzzle d'image noir et blanc, style dossier de police.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%}
+body{margin:0;background:#fff;color:#111;color-scheme:light;font:19px/1.4 "Courier New",Courier,monospace;text-align:center;touch-action:manipulation;overflow-x:hidden}
+header{background:#c8102e;color:#fff;padding:14px 16px}
+h1{margin:0;font-size:26px;line-height:1.2}
+button{font:inherit;color:inherit;touch-action:manipulation}
+.view{display:none;padding:18px 14px}
+.view.on{display:block}
+p{margin:0 auto 14px;max-width:640px}
+#dots span{display:inline-block;width:58px;height:70px;margin:0 7px;border:4px solid #111;font-size:46px;line-height:62px;font-weight:700;vertical-align:top}
+#keys{display:grid;grid-template-columns:repeat(3,96px);justify-content:center;grid-gap:14px;margin-top:22px}
+#keys button{height:84px;border:4px solid #111;background:#fff;font-size:36px;font-weight:700;border-radius:0}
+#keys button:active{background:#111;color:#fff}
+#keys .s{font-size:17px}
+#msg{min-height:28px;margin-top:16px;color:#c8102e;font-weight:700}
+#grid{position:relative;margin:0 auto;background:#111}
+#grid button{position:absolute;padding:0;border:0;background-color:#fff;background-repeat:no-repeat;outline:0}
+#grid button:focus-visible{outline:5px solid #0a5cff;outline-offset:-5px;z-index:1}
+#grid button.sel{box-shadow:inset 0 0 0 9px #c8102e}
+#grid.done button{pointer-events:none}
+#win{display:none;font-size:30px;line-height:1.25;font-weight:700;margin:16px auto 0;color:#c8102e}
+#win.on{display:block}
+#count{margin:12px auto 0}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header id="head"><h1>Brigade des Affaires Sucrées</h1><div>Caméra de surveillance n° 11</div></header>
+<div class="view on" id="v1">
+<p>Image verrouillée. Tapez le code à quatre chiffres.</p>
+<div id="dots" aria-live="polite"><span></span><span></span><span></span><span></span></div>
+<div id="keys"></div>
+<div id="msg" role="status"></div>
+</div>
+<div class="view" id="v2">
+<p id="help">L'image est brouillée. Touchez un carreau, puis un autre, pour les échanger.</p>
+<div id="grid"></div>
+<div id="count"></div>
+<div id="win" role="status">Image rétablie. Filez voir !</div>
+</div>
+<script>
+(function(){
+var CODE='7265',COLS=3,ROWS=4,N=12,KEY='terminal-brigade-1';
+var IMG='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200"><rect width="900" height="1200" fill="#fff"></rect><path d="M0 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M100 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M200 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M300 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M400 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M500 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M600 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M700 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M800 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M900 0 V760" stroke="#bbb" stroke-width="3"></path><path d="M0 60 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 160 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 260 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 360 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 460 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 560 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 660 H900" stroke="#bbb" stroke-width="3"></path><path d="M0 760 H900" stroke="#bbb" stroke-width="3"></path><rect y="760" width="900" height="440" fill="#ddd"></rect><path d="M0 760 H900" stroke="#111" stroke-width="8"></path><circle cx="220" cy="260" r="150" fill="#fff" stroke="#111" stroke-width="12"></circle><path d="M140 250 L220 170 M170 310 L300 180" stroke="#999" stroke-width="10" stroke-linecap="round"></path><path d="M70 560 H370 L330 680 H110 Z" fill="#fff" stroke="#111" stroke-width="10"></path><path d="M185 680 V860 H255 V680" fill="#fff" stroke="#111" stroke-width="10"></path><path d="M220 560 V500 H275 V520" fill="none" stroke="#111" stroke-width="14"></path><path d="M90 560 C60 560 50 520 80 515 C70 480 125 470 125 510 C160 505 160 560 130 560 Z" fill="#fff" stroke="#111" stroke-width="7"></path><circle cx="103" cy="505" r="5" fill="#111"></circle><path d="M78 512 L56 518 L80 526 Z" fill="#111"></path><rect x="480" y="700" width="350" height="300" fill="#fff" stroke="#111" stroke-width="10"></rect><path d="M480 850 H830" stroke="#111" stroke-width="8"></path><circle cx="655" cy="775" r="12" fill="#111"></circle><circle cx="655" cy="925" r="12" fill="#111"></circle><rect x="515" y="620" width="280" height="70" rx="32" fill="#fff" stroke="#111" stroke-width="9"></rect><path d="M560 655 H750" stroke="#111" stroke-width="5"></path><rect x="515" y="548" width="280" height="70" rx="32" fill="#888" stroke="#111" stroke-width="9"></rect><path d="M560 583 H750" stroke="#111" stroke-width="5"></path><rect x="515" y="476" width="280" height="70" rx="32" fill="#fff" stroke="#111" stroke-width="9"></rect><path d="M560 511 H750" stroke="#111" stroke-width="5"></path><rect x="515" y="404" width="280" height="70" rx="32" fill="#888" stroke="#111" stroke-width="9"></rect><path d="M560 439 H750" stroke="#111" stroke-width="5"></path><rect x="735" y="655" width="130" height="44" fill="#fff" stroke="#111" stroke-width="8"></rect><path d="M738 658 L800 684 L862 658" fill="none" stroke="#111" stroke-width="6"></path><path d="M655 70 V290 M575 215 L655 300 L735 215" fill="none" stroke="#111" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"></path><text x="450" y="1080" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="74" fill="#111">SALLE DE BAIN</text><text x="450" y="1160" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="54" fill="#111">SOUS LES SERVIETTES</text></svg>').replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+'")';
+function $(i){return document.getElementById(i)}
+var st={open:false,order:null},typed='',sel=-1;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.order&&o.order.length===N)st=o}catch(e){}
+function solved(){for(var i=0;i<N;i++)if(st.order[i]!==i)return false;return true}
+function shuffle(){var a,i,j,t,ok;do{a=[];for(i=0;i<N;i++)a.push(i);for(i=N-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}ok=true;for(i=0;i<N;i++)if(a[i]===i)ok=false}while(!ok);st.order=a}
+function show(){$('v1').className='view'+(st.open?'':' on');$('v2').className='view'+(st.open?' on':'');if(st.open)draw()}
+function dots(){var d=$('dots').children;for(var i=0;i<4;i++)d[i].textContent=typed.charAt(i)}
+function key(k){
+ $('msg').textContent='';
+ if(k==='Effacer')typed=typed.slice(0,-1);
+ else if(typed.length<4)typed+=k;
+ dots();
+ if(typed.length===4)setTimeout(function(){
+  if(typed===CODE){st.open=true;save();show()}
+  else if(typed.length===4){$('msg').textContent='Code refusé. Vérifiez vos réponses.';$('dots').className='shake';setTimeout(function(){$('dots').className=''},450)}
+  typed='';dots();
+ },350);
+}
+['1','2','3','4','5','6','7','8','9','Effacer','0'].forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;if(k.length>1)b.className='s';b.onclick=function(){key(k)};$('keys').appendChild(b)});
+var tiles=[];
+for(var i=0;i<N;i++)(function(i){var b=document.createElement('button');b.type='button';b.onclick=function(){tap(i)};$('grid').appendChild(b);tiles.push(b)})(i);
+function tap(i){
+ if(solved())return;
+ if(sel<0)sel=i;else if(sel===i)sel=-1;
+ else{var t=st.order[i];st.order[i]=st.order[sel];st.order[sel]=t;sel=-1;save()}
+ draw();
+}
+function draw(){
+ var done=solved(),W=Math.min(window.innerWidth-28,(window.innerHeight-(done?250:215))*COLS/ROWS),t=Math.max(70,Math.floor(W/COLS)),g=done?0:3,good=0;
+ $('grid').style.width=t*COLS+'px';$('grid').style.height=t*ROWS+'px';$('grid').className=done?'done':'';
+ tiles.forEach(function(b,i){var p=st.order[i],s=b.style;if(p===i)good++;
+  s.left=(i%COLS)*t+'px';s.top=Math.floor(i/COLS)*t+'px';s.width=s.height=(t-g)+'px';
+  s.backgroundImage=IMG;s.backgroundSize=t*COLS+'px '+t*ROWS+'px';s.backgroundPosition=-(p%COLS)*t+'px '+-Math.floor(p/COLS)*t+'px';
+  b.className=i===sel?'sel':'';b.setAttribute('aria-label','Carreau '+(i+1))});
+ $('help').style.display=done?'none':'';$('count').textContent=done?'':good+' carreaux sur 12 à leur place';
+ $('win').className=done?'on':'';
+}
+function reset(){st.open=false;typed='';sel=-1;shuffle();save();dots();$('msg').textContent='';show()}
+// Pour l'adulte : rester appuyé trois secondes sur le bandeau rouge remet tout à zéro.
+var timer=null,h=$('head');
+function down(){clearTimeout(timer);timer=setTimeout(reset,3000)}function up(){clearTimeout(timer)}
+if('ontouchstart' in window){h.addEventListener('touchstart',down);h.addEventListener('touchend',up);h.addEventListener('touchcancel',up)}
+else{h.addEventListener('mousedown',down);h.addEventListener('mouseup',up);h.addEventListener('mouseleave',up)}
+h.addEventListener('contextmenu',function(e){e.preventDefault()});
+window.addEventListener('resize',function(){if(st.open)draw()});
+if(!st.order)shuffle();
+show();
+})();
+</script>
+</body>
+</html>
